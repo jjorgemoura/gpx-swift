@@ -1,9 +1,14 @@
 # The library product declared in Package.swift, so this file is identical in every repo.
 MODULE  := $(shell grep -m1 '\.library' Package.swift | cut -d'"' -f2)
 SOURCES := Sources Tests Examples Package.swift
+# Every platform declared in Package.swift.
+PLATFORMS := $(shell grep -oE '\.(iOS|macOS|watchOS|tvOS|visionOS)' Package.swift | tr -d . | sort -u)
 
 .DEFAULT_GOAL := lint
-.PHONY: format lint lint-xcode analyse test docs demo
+.PHONY: check format lint lint-xcode analyse test build docs demo
+
+# Run before pushing.
+check: lint test build
 
 format:
 	swift format --in-place --recursive $(SOURCES)
@@ -27,6 +32,13 @@ analyse:
 
 test:
 	swift test -Xswiftc -warnings-as-errors
+
+# Build the library for every declared platform, as CI does.
+build:
+	@for p in $(PLATFORMS); do \
+		echo "==> $(MODULE) ($$p)"; \
+		xcodebuild build -scheme $(MODULE) -destination "generic/platform=$$p" -quiet || exit 1; \
+	done
 
 docs:
 	xcodebuild docbuild -scheme $(MODULE) -destination 'generic/platform=iOS' -quiet \

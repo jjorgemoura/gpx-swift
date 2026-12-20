@@ -68,6 +68,7 @@ Foundation only, so it also builds on Linux.
   workflow must match. Adding or dropping a platform means updating both.
 
 ### Verifying changes
-- Run `make lint` and `make test` before pushing. The `Makefile` has the other targets.
+- Run `make check` before pushing: lint, tests, and a build for every declared platform. The
+  `Makefile` has the other targets.
 - For anything the demo app touches, build the `DemoApp` scheme from the workspace for both
   iOS Simulator and macOS, and check that `make demo` still opens.
