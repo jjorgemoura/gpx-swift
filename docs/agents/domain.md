@@ -14,8 +14,8 @@ code.
 - **Standards** in `standards/` of `jjorgemoura/ios-platform`: the rules in force, each with an
   ID (`TEST-3`) to cite.
 
-ADRs and standards are central: there is no `docs/adr/` in this repo. Read them from a local
-clone at `~/Developer/myProjs/ios-platform` when there is one, otherwise from GitHub:
+ADRs and standards are central: no repo has its own `docs/adr/`. Read them from a local clone at
+`~/Developer/myProjs/ios-platform` when there is one, otherwise from GitHub:
 
 ```
 gh api repos/jjorgemoura/ios-platform/contents/decisions --jq '.[].name'
